@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITE EXPRESS — Premium Digital Agency & Creative Web Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Design tokens & custom theme variables */
+    :root {
+      --soft-white: #f8fafc;
+      --cloudy-gray: #eef2f6;
+      --icy-blue: #dce7f2;
+      --steel-blue: #5b7691;
+      --steel-deep: #435b73;
+      --dark-slate: #1e293b;
+      --slate-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --shadow-soft: 0 18px 42px -16px rgba(30, 41, 59, 0.14);
+      --shadow-glow: 0 24px 60px -18px rgba(91, 118, 145, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(155deg, #f8fafc 0%, #eef2f6 48%, #dce7f2 100%);
+      color: var(--dark-slate);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen preloader overlay */
+    #pageLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #f8fafc 0%, #e7eef6 55%, #dce7f2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s ease;
+    }
+
+    #pageLoader.loader-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #fff;
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: loaderPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .loader-bar-track {
+      width: 180px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(91, 118, 145, 0.18);
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b7691, #1e293b);
+      animation: loaderProgress 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes loaderProgress {
+      to { width: 100%; }
+    }
+
+    /* Ambient background orbs, grid, and particle canvas */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(91, 118, 145, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(91, 118, 145, 0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.85), transparent 80%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.65;
+      will-change: transform;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(220, 231, 242, 0.95) 0%, rgba(148, 177, 206, 0.35) 70%, transparent 100%);
+    }
+
+    .orb-2 {
+      width: 560px;
+      height: 560px;
+      top: 18%;
+      right: -180px;
+      background: radial-gradient(circle, rgba(91, 118, 145, 0.24) 0%, rgba(220, 231, 242, 0.5) 65%, transparent 100%);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      bottom: -120px;
+      left: 26%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(220, 231, 242, 0.55) 70%, transparent 100%);
+      animation-delay: -11s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -28px, 0) scale(1.05); }
+      100% { transform: translate3d(-18px, 22px, 0) scale(0.96); }
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.42;
+    }
+
+    /* Top scroll progress bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #5b7691, #1e293b);
+      box-shadow: 0 0 12px rgba(91, 118, 145, 0.5);
+      transition: width 0.08s linear;
+    }
+
+    /* Custom pointer & spotlight elements for desktop fine pointers */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(91, 118, 145, 0.65);
+      background: rgba(220, 231, 242, 0.14);
+      pointer-events: none;
+      z-index: 9990;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+
+    .custom-cursor.cursor-active {
+      opacity: 1;
+    }
+
+    .custom-cursor.cursor-hover {
+      width: 46px;
+      height: 46px;
+      background: rgba(91, 118, 145, 0.14);
+      border-color: #1e293b;
+    }
+
+    .custom-cursor.cursor-badge {
+      width: auto;
+      height: auto;
+      min-width: 68px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(30, 41, 59, 0.92);
+      border-color: #ffffff;
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px -8px rgba(30, 41, 59, 0.45);
+    }
+
+    .cursor-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(91, 118, 145, 0.28);
+      pointer-events: none;
+      z-index: 9989;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cursor-trail.cursor-active {
+      opacity: 1;
+    }
+
+    .cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(220, 231, 242, 0.45) 0%, rgba(91, 118, 145, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .cursor-spotlight.cursor-active {
+      opacity: 1;
+    }
+
+    /* Glassmorphism panels and subtle gradient border accent */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .glass-strong {
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .animated-border-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .animated-border-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255,255,255,0.9), rgba(91,118,145,0.45), rgba(220,231,242,0.9), rgba(30,41,59,0.28));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .animated-border-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Hero entrance, scroll reveals, and light beam */
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-right: 0.22em;
+    }
+
+    body.page-ready .hero-word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-slide-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-slide-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-slide-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-slide-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .mask-reveal {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mask-reveal.is-visible {
+      clip-path: inset(0 0 0% 0);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-beam {
+      position: absolute;
+      top: -20%;
+      left: -45%;
+      width: 38%;
+      height: 140%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.42) 50%, rgba(220, 231, 242, 0.12) 62%, transparent 100%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: heroBeamSweep 7.5s ease-in-out infinite;
+    }
+
+    @keyframes heroBeamSweep {
+      0% { left: -45%; opacity: 0; }
+      15% { opacity: 1; }
+      65% { left: 125%; opacity: 0.9; }
+      100% { left: 125%; opacity: 0; }
+    }
+
+    .stroke-draw {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.page-ready .stroke-draw {
+      stroke-dashoffset: 0;
+    }
+
+    .glass-shape-3d {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(220, 231, 242, 0.18));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px -10px rgba(91, 118, 145, 0.22);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .shape-cube {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      top: 16%;
+      left: 6%;
+      animation: shapeSpinSlow 16s linear infinite;
+    }
+
+    .shape-diamond {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      top: 52%;
+      right: 7%;
+      animation: shapeFloatRotate 12s ease-in-out infinite alternate;
+    }
+
+    .shape-pill {
+      width: 96px;
+      height: 36px;
+      border-radius: 9999px;
+      bottom: 18%;
+      left: 12%;
+      animation: shapeFloatRotate 14s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes shapeSpinSlow {
+      0% { transform: rotate3d(1, 1, 0.4, 0deg) translateY(0px); }
+      50% { transform: rotate3d(1, 1, 0.4, 180deg) translateY(-14px); }
+      100% { transform: rotate3d(1, 1, 0.4, 360deg) translateY(0px); }
+    }
+
+    @keyframes shapeFloatRotate {
+      0% { transform: translateY(0px) rotate(12deg); }
+      100% { transform: translateY(-18px) rotate(32deg); }
+    }
+
+    /* Step-by-step build sequence parts */
+    .builder-stage-part {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .builder-stage-part.stage-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .builder-stage-part.stage-polished {
+      box-shadow: 0 12px 28px -10px rgba(91, 118, 145, 0.35);
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Service card icon hover animations */
+    .svc-anim-icon .svc-draw {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.55s ease, transform 0.35s ease;
+    }
+
+    .group:hover .svc-anim-icon .svc-draw-animate {
+      animation: svcStrokeSweep 0.7s ease forwards;
+    }
+
+    @keyframes svcStrokeSweep {
+      0% { stroke-dashoffset: 90; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .group:hover .svc-bag-flap {
+      transform: translateY(-2.5px);
+      transition: transform 0.3s ease;
+    }
+
+    .group:hover .svc-social-spread-a {
+      transform: translate(-3px, -2px) rotate(-6deg);
+      transition: transform 0.32s ease;
+    }
+
+    .group:hover .svc-social-spread-b {
+      transform: translate(3px, 2px) rotate(6deg);
+      transition: transform 0.32s ease;
+    }
+
+    .group:hover .svc-play-pulse {
+      transform: scale(1.16);
+      transition: transform 0.3s ease;
+    }
+
+    .group:hover .svc-layout-shift {
+      transform: translateY(-2px);
+      transition: transform 0.3s ease;
+    }
+
+    /* Social card fan/spread on hover */
+    .social-spread-group:hover .social-card-item:nth-child(odd) {
+      transform: translateY(-6px) rotate(-1.2deg);
+    }
+
+    .social-spread-group:hover .social-card-item:nth-child(even) {
+      transform: translateY(4px) rotate(1.2deg);
+    }
+
+    .social-card-item {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(7px) rotate(1deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .float-alt {
+      animation: floatAlt 7.2s ease-in-out infinite;
+    }
+
+    .logo-mark {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-trigger:hover .logo-mark {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    /* Tactile press & ripple effect */
+    .pressable {
+      position: relative;
+      overflow: hidden;
+      min-height: 40px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.2s ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.96);
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .ripple-dark {
+      background: rgba(91, 118, 145, 0.22);
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+
+    /* Navigation active pill indicator */
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-link.active {
+      color: var(--dark-slate);
+      background: rgba(220, 231, 242, 0.72);
+      font-weight: 600;
+    }
+
+    #navIndicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 16px -6px rgba(30, 41, 59, 0.16);
+      border: 1px solid rgba(255, 255, 255, 1);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* 3D tilted showcase cards */
+    .showcase-stage {
+      perspective: 1100px;
+    }
+
+    .browser-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.28s ease;
+    }
+
+    .browser-tilt:hover .mockup-inner {
+      transform: scale(1.03) translateY(-3px);
+    }
+
+    .mockup-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .preview-scroll-box {
+      max-height: 148px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(91, 118, 145, 0.4) transparent;
+    }
+
+    .preview-scroll-box::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .preview-scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(91, 118, 145, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Horizontal social carousel track */
+    .social-track {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+
+    .social-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .social-track.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .timeline-line-fill {
+      transition: height 0.35s ease-out, width 0.35s ease-out;
+    }
+
+    .timeline-step.step-active .step-badge {
+      background: #1e293b;
+      color: #f8fafc;
+      transform: scale(1.08);
+      box-shadow: 0 10px 24px -8px rgba(30, 41, 59, 0.45);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(91, 118, 145, 0.28), transparent);
+      margin: 0 auto;
+      max-width: 92%;
+    }
+
+    /* Accordion FAQ transitions */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.faq-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.faq-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    @keyframes successPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .success-animate {
+      animation: successPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .custom-cursor, .cursor-trail, .cursor-spotlight, .glass-shape-3d, .hero-beam {
+        display: none !important;
+      }
+      .reveal, .reveal-slide-left, .reveal-slide-right, .mask-reveal, .builder-stage-part {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#dce7f2] selection:text-[#1e293b]">
+  <!-- Page Loader -->
+  <div id="pageLoader" aria-label="Loading SITE EXPRESS">
+    <div class="loader-ring">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="stroke-draw" d="M31.5 15.5C31.5 12.7 28.4 11 24 11C19.3 11 16.5 13.1 16.5 16.2C16.5 19.4 19.6 20.8 24.4 21.8C29.4 22.9 32.5 24.6 32.5 28.4C32.5 32.2 29.1 34.5 24 34.5C18.7 34.5 15.5 32.3 15.5 29" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round" />
+        <path class="stroke-draw" d="M21 29L27 16.5" stroke="#5B7691" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="mt-3 text-xs font-bold uppercase tracking-[0.22em] text-[#1e293b]">SITE EXPRESS</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Pointer Spotlight & Cursor Elements -->
+  <div id="cursorSpotlight" class="cursor-spotlight hidden md:block" aria-hidden="true"></div>
+  <div id="cursorTrail" class="cursor-trail hidden md:block" aria-hidden="true"></div>
+  <div id="customCursor" class="custom-cursor hidden md:block" aria-hidden="true"></div>
+
+  <!-- Ambient Background Shapes & Particles -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="orb orb-1" data-parallax="0.03"></div>
+    <div class="orb orb-2" data-parallax="-0.025"></div>
+    <div class="orb orb-3" data-parallax="0.02"></div>
+    <div class="glass-shape-3d shape-cube" data-parallax="0.04"></div>
+    <div class="glass-shape-3d shape-diamond" data-parallax="-0.035"></div>
+    <div class="glass-shape-3d shape-pill" data-parallax="0.03"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-3 z-50 px-3 sm:px-6">
+    <nav id="stickyNav" class="glass-panel mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 transition-all duration-300">
+      <a href="#hero" class="brand-trigger flex shrink-0 items-center gap-2.5 text-left" data-cursor-label="Home">
+        <span class="logo-mark flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white shadow-sm">
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="stroke-draw" d="M31.5 15.5C31.5 12.7 28.4 11 24 11C19.3 11 16.5 13.1 16.5 16.2C16.5 19.4 19.6 20.8 24.4 21.8C29.4 22.9 32.5 24.6 32.5 28.4C32.5 32.2 29.1 34.5 24 34.5C18.7 34.5 15.5 32.3 15.5 29" stroke="#1E293B" stroke-width="3.4" stroke-linecap="round" />
+            <path class="stroke-draw" d="M21 29L27 16.5" stroke="#5B7691" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>
+          <span class="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#1e293b]">SITE EXPRESS</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5b7691]">Web &amp; Digital Studio</span>
+        </span>
+      </a>
+
+      <div id="navLinksContainer" class="relative hidden lg:flex items-center gap-0.5 text-[11px] font-medium text-[#475569]">
+        <span id="navIndicator" aria-hidden="true"></span>
+        <a href="#showcase" class="nav-link" data-section="showcase" data-cursor-label="Explore">Showcase</a>
+        <a href="#social" class="nav-link" data-section="social" data-cursor-label="View">Social</a>
+        <a href="#services" class="nav-link" data-section="services" data-cursor-label="Explore">Services</a>
+        <a href="#idea-to-site" class="nav-link" data-section="idea-to-site" data-cursor-label="Create">Idea to Site</a>
+        <a href="#before-after" class="nav-link" data-section="before-after" data-cursor-label="Compare">Before &amp; After</a>
+        <a href="#workflow" class="nav-link" data-section="workflow" data-cursor-label="Explore">Workflow</a>
+        <a href="#builder" class="nav-link" data-section="builder" data-cursor-label="Create">Build</a>
+        <a href="#faq" class="nav-link" data-section="faq" data-cursor-label="View">FAQ</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-cursor-label="Contact">Contact</a>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <a href="#contact" data-cursor-label="Create" class="magnetic pressable group hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#1e293b] px-3.5 py-2 text-xs font-semibold text-[#f8fafc] shadow-sm hover:bg-[#334155]">
+          <span>Start a Project</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="pressable inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white/85 text-[#1e293b] lg:hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="glass-strong mx-auto mt-2 hidden max-w-6xl flex-col gap-1 rounded-2xl p-3 lg:hidden">
+      <a href="#showcase" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">What We Create</a>
+      <a href="#social" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">Social Media Showcase</a>
+      <a href="#services" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">Services</a>
+      <a href="#idea-to-site" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">From Idea to Website</a>
+      <a href="#before-after" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">Before &amp; After</a>
+      <a href="#workflow" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">How It Works</a>
+      <a href="#builder" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">Build Your Project</a>
+      <a href="#faq" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-medium text-[#1e293b] hover:bg-white/75">FAQ</a>
+      <a href="#contact" class="mobile-nav-link rounded-xl bg-[#1e293b] px-4 py-2.5 text-center text-sm font-semibold text-white">Contact SITE EXPRESS</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden rounded-3xl py-10 sm:py-16">
+      <div class="hero-beam" aria-hidden="true"></div>
+      <div class="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white bg-white/85 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#435b73] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[#5b7691] animate-pulse"></span>
+            <span>Creative Technology &amp; Digital Agency</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight text-[#1e293b] sm:text-5xl lg:text-[3.35rem]">
+            <span class="hero-word" style="transition-delay:0.06s">We</span>
+            <span class="hero-word" style="transition-delay:0.12s">build</span>
+            <span class="hero-word bg-gradient-to-r from-[#435b73] via-[#5b7691] to-[#1e293b] bg-clip-text text-transparent" style="transition-delay:0.18s">websites</span>
+            <span class="hero-word" style="transition-delay:0.24s">&amp;</span>
+            <span class="hero-word" style="transition-delay:0.30s">digital</span>
+            <span class="hero-word" style="transition-delay:0.36s">brands</span>
+            <span class="hero-word" style="transition-delay:0.42s">that</span>
+            <span class="hero-word" style="transition-delay:0.48s">move</span>
+            <span class="hero-word" style="transition-delay:0.54s">fast.</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base">
+            SITE EXPRESS creates websites, landing pages, online storefronts, social media content, and visual branding designed for businesses ready to grow online.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#builder" data-cursor-label="Create" class="magnetic pressable group inline-flex items-center gap-2 rounded-2xl bg-[#1e293b] px-6 py-3.5 text-sm font-semibold text-[#f8fafc] shadow-lg shadow-[#1e293b]/20 hover:bg-[#334155]">
+              <span>Build Your Project</span>
+              <svg class="transition-transform duration-200 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" data-cursor-label="Contact" class="magnetic pressable group inline-flex items-center gap-2 rounded-2xl border border-white bg-white/85 px-6 py-3.5 text-sm font-semibold text-[#1e293b] shadow-sm hover:bg-white">
+              <span>Start a Project</span>
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-3 gap-3 border-t border-[#5b7691]/20 pt-6">
+            <div class="glass-panel animated-border-card rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <div class="text-xl font-extrabold text-[#1e293b] sm:text-2xl"><span class="counter" data-target="6">0</span></div>
+                <span class="h-2 w-2 rounded-full bg-[#5b7691]"></span>
+              </div>
+              <div class="text-[11px] font-medium text-[#64748b]">Core Services</div>
+            </div>
+            <div class="glass-panel animated-border-card rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <div class="text-xl font-extrabold text-[#1e293b] sm:text-2xl"><span class="counter" data-target="5">0</span></div>
+                <span class="h-2 w-2 rounded-full bg-[#435b73]"></span>
+              </div>
+              <div class="text-[11px] font-medium text-[#64748b]">Workflow Stages</div>
+            </div>
+            <div class="glass-panel animated-border-card rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <div class="text-xl font-extrabold text-[#1e293b] sm:text-2xl"><span class="counter" data-target="6">0</span></div>
+                <span class="h-2 w-2 rounded-full bg-[#1e293b]"></span>
+              </div>
+              <div class="text-[11px] font-medium text-[#64748b]">Demo Layouts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative lg:col-span-6">
+          <div id="heroStage" class="relative mx-auto min-h-[360px] max-w-lg sm:min-h-[420px]" style="perspective: 1200px;">
+            <div class="mouse-float float-slow glass-strong animated-border-card relative z-20 rounded-3xl p-4 sm:p-5" data-depth="18">
+              <div class="mb-3 flex items-center justify-between border-b border-[#5b7691]/15 pb-2.5">
+                <div class="flex gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+                </div>
+                <span class="rounded-full bg-[#dce7f2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#435b73]">3D Studio Mockup</span>
+              </div>
+              <div class="rounded-2xl bg-gradient-to-br from-[#1e293b] via-[#334155] to-[#5b7691] p-5 text-white">
+                <div class="text-[10px] font-semibold uppercase tracking-widest text-[#dce7f2]">Modern Web Architecture</div>
+                <div class="mt-1.5 text-lg font-bold leading-snug">Elevated Digital Presence</div>
+                <div class="mt-4 grid grid-cols-3 gap-2">
+                  <div class="h-12 rounded-xl bg-white/15 backdrop-blur-sm"></div>
+                  <div class="h-12 rounded-xl bg-white/20 backdrop-blur-sm"></div>
+                  <div class="h-12 rounded-xl bg-white/10 backdrop-blur-sm"></div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-2.5">
+                <div class="rounded-xl bg-[#eef2f6]/90 p-3">
+                  <div class="text-[11px] font-bold text-[#1e293b]">Visual Structure</div>
+                  <div class="mt-1.5 h-1.5 rounded-full bg-white overflow-hidden"><div class="h-full w-11/12 rounded-full bg-[#5b7691]"></div></div>
+                </div>
+                <div class="rounded-xl bg-[#eef2f6]/90 p-3">
+                  <div class="text-[11px] font-bold text-[#1e293b]">Mobile Readiness</div>
+                  <div class="mt-1.5 h-1.5 rounded-full bg-white overflow-hidden"><div class="h-full w-5/6 rounded-full bg-[#1e293b]"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mouse-float float-alt glass-strong absolute -left-2 bottom-2 z-30 w-44 rounded-2xl p-3 sm:-left-6 sm:w-48" data-depth="32">
+              <div class="mb-2 flex items-center gap-2">
+                <span class="h-6 w-6 rounded-full bg-gradient-to-tr from-[#5b7691] to-[#1e293b]"></span>
+                <div>
+                  <div class="text-[10px] font-bold text-[#1e293b]">Instagram Post</div>
+                  <div class="text-[9px] text-[#64748b]">Brand Carousel</div>
+                </div>
+              </div>
+              <div class="flex h-20 items-center justify-center rounded-xl bg-gradient-to-br from-[#dce7f2] to-[#eef2f6] p-2 text-center text-[10px] font-bold text-[#1e293b]">
+                “Cohesive visuals that stop the scroll.”
+              </div>
+            </div>
+
+            <div class="mouse-float float-slow glass-strong absolute -right-1 -top-4 z-30 w-36 rounded-2xl p-2.5 sm:-right-4 sm:w-40" data-depth="38">
+              <div class="flex h-28 flex-col justify-between rounded-xl bg-gradient-to-b from-[#334155] to-[#1e293b] p-3 text-white">
+                <span class="self-start rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-bold uppercase">TikTok Reel</span>
+                <div>
+                  <div class="text-[11px] font-bold leading-tight">Launch Teaser</div>
+                  <div class="mt-0.5 text-[9px] text-[#dce7f2]">Short-form Edit</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Interactive 3D Website Previews Section -->
+    <section id="showcase" class="py-14 sm:py-20">
+      <div class="reveal-slide-left mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">What We Create • Demonstration Examples</div>
+          <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Interactive 3D Website Previews</h2>
+          <p class="mt-2 max-w-xl text-sm text-[#475569]">Filter by category, tilt in 3D with your cursor, scroll inside each preview window, or click Expand to view any demonstration fullscreen.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter demonstration projects">
+          <button type="button" data-filter="all" class="showcase-filter-btn pressable rounded-xl bg-[#1e293b] px-3 py-2 text-xs font-semibold text-white">All</button>
+          <button type="button" data-filter="restaurant" class="showcase-filter-btn pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-xs font-semibold text-[#1e293b] hover:bg-white">Restaurant</button>
+          <button type="button" data-filter="ecommerce" class="showcase-filter-btn pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-xs font-semibold text-[#1e293b] hover:bg-white">E-commerce</button>
+          <button type="button" data-filter="business" class="showcase-filter-btn pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-xs font-semibold text-[#1e293b] hover:bg-white">Business</button>
+          <button type="button" data-filter="portfolio" class="showcase-filter-btn pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-xs font-semibold text-[#1e293b] hover:bg-white">Portfolio</button>
+          <button type="button" data-filter="landing" class="showcase-filter-btn pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-xs font-semibold text-[#1e293b] hover:bg-white">Landing Page</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="reveal showcase-stage showcase-card-item" data-category="restaurant" data-preview-id="restaurant">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="restaurant" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white bg-[#eef2f6]">
+                <div class="mockup-inner bg-gradient-to-br from-[#1e293b] to-[#435b73] p-4 text-white">
+                  <div class="flex items-center justify-between text-[9px] uppercase tracking-wider text-[#dce7f2]">
+                    <span>Restaurant Demo</span><span>Menu &amp; Booking</span>
+                  </div>
+                  <div class="mt-3 text-sm font-bold leading-snug">Seasonal Kitchen &amp; Table Showcase</div>
+                  <div class="mt-3 grid grid-cols-2 gap-2">
+                    <div class="rounded-lg bg-white/15 p-2 text-[9px]">
+                      <div class="font-bold">Signature Plates</div>
+                      <div class="text-[8px] text-[#dce7f2]">Daily chef selection</div>
+                    </div>
+                    <div class="rounded-lg bg-white/15 p-2 text-[9px]">
+                      <div class="font-bold">Table Requests</div>
+                      <div class="text-[8px] text-[#dce7f2]">Clear seating hours</div>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 rounded-lg bg-white/10 p-2 text-[8px] text-[#dce7f2]">
+                    Scroll inside preview • Demonstration dining layout.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">Restaurant</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration layout for restaurants showing menu highlights, dining hours, and contact actions.</p>
+              <button type="button" data-project="Restaurant" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Make Your Own</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal showcase-stage showcase-card-item" data-category="ecommerce" data-preview-id="ecommerce">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="ecommerce" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white bg-[#eef2f6]">
+                <div class="mockup-inner bg-gradient-to-br from-[#2d3b4e] to-[#5b7691] p-4 text-white">
+                  <div class="flex items-center justify-between text-[9px] uppercase tracking-wider text-[#dce7f2]">
+                    <span>Storefront Demo</span><span>Catalog Grid</span>
+                  </div>
+                  <div class="mt-3 text-sm font-bold leading-snug">Everyday Product &amp; Retail Showcase</div>
+                  <div class="mt-3 space-y-2">
+                    <div class="flex items-center justify-between rounded-lg bg-white/15 p-2 text-[9px]">
+                      <span>Featured Collection</span>
+                      <span class="rounded bg-white px-2 py-0.5 text-[8px] font-bold text-[#1e293b]">Inspect</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/15 p-2 text-[9px]">
+                      <span>Category Highlights</span>
+                      <span class="rounded bg-white px-2 py-0.5 text-[8px] font-bold text-[#1e293b]">Inspect</span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 rounded-lg bg-white/10 p-2 text-[8px] text-[#dce7f2]">
+                    Scroll inside preview • Demonstration storefront layout.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">E-commerce Website</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration storefront concept structured around product cards, categories, and clear item details.</p>
+              <button type="button" data-project="E-commerce Website" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Try Your Own</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal showcase-stage showcase-card-item" data-category="business" data-preview-id="business">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="business" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white bg-white">
+                <div class="mockup-inner bg-gradient-to-br from-[#dce7f2] to-[#eef2f6] p-4 text-[#1e293b]">
+                  <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-[#435b73]">
+                    <span>Business Demo</span><span>Services Hub</span>
+                  </div>
+                  <div class="mt-2 text-sm font-bold text-[#1e293b]">Company Overview &amp; Capabilities</div>
+                  <div class="mt-3 grid grid-cols-2 gap-2">
+                    <div class="rounded-lg bg-white p-2 shadow-sm">
+                      <div class="h-8 rounded bg-[#dce7f2]"></div>
+                      <div class="mt-1 text-[8px] font-bold">Core Offerings</div>
+                    </div>
+                    <div class="rounded-lg bg-white p-2 shadow-sm">
+                      <div class="h-8 rounded bg-[#cbd5e1]"></div>
+                      <div class="mt-1 text-[8px] font-bold">Client Inquiries</div>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 rounded-lg bg-white/85 p-2 text-[8px] text-[#475569]">
+                    Scroll inside preview • Demonstration business layout.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">Modern Business Website</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration business website organized to explain services, value points, and how to get in touch.</p>
+              <button type="button" data-project="Modern Business Website" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Build This Style</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal showcase-stage showcase-card-item" data-category="portfolio" data-preview-id="portfolio">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="portfolio" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white bg-[#eef2f6]">
+                <div class="mockup-inner bg-gradient-to-br from-[#334155] to-[#1e293b] p-4 text-white">
+                  <div class="flex items-center justify-between text-[9px] uppercase tracking-widest text-[#dce7f2]">
+                    <span>Portfolio Demo</span><span>Project Index</span>
+                  </div>
+                  <div class="mt-2 text-sm font-bold">Creative Work &amp; Case Study Grid</div>
+                  <div class="mt-3 flex gap-2">
+                    <div class="flex-1 rounded-lg border border-white/20 bg-white/10 p-2 text-[8px]">
+                      <div class="font-bold">Visual Study</div>
+                      <div class="text-[#dce7f2]">Layout Example</div>
+                    </div>
+                    <div class="flex-1 rounded-lg border border-white/20 bg-white/15 p-2 text-[8px]">
+                      <div class="font-bold">Discipline Index</div>
+                      <div class="text-[#dce7f2]">Layout Example</div>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 rounded-lg bg-white/10 p-2 text-[8px] text-[#dce7f2]">
+                    Scroll inside preview • Demonstration portfolio layout.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">Personal Portfolio</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration portfolio layout built for creatives, designers, and specialists presenting selected work.</p>
+              <button type="button" data-project="Personal Portfolio" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Customize Yours</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal showcase-stage showcase-card-item" data-category="landing" data-preview-id="landing">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="landing" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white">
+                <div class="mockup-inner bg-gradient-to-r from-[#1e293b] via-[#334155] to-[#5b7691] p-4 text-white">
+                  <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider">Landing Demo</span>
+                  <div class="mt-2 text-sm font-bold leading-tight">Campaign &amp; Launch Landing Page</div>
+                  <div class="mt-1 text-[10px] text-[#dce7f2]">Demonstration landing flow focused on a clear message and action button.</div>
+                  <div class="mt-3 grid grid-cols-2 gap-2">
+                    <div class="rounded-xl bg-white/15 p-2.5 text-[9px] font-semibold">Key Highlights</div>
+                    <div class="rounded-xl bg-white p-2.5 text-[9px] font-bold text-[#1e293b]">Primary Action</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">Creative Landing Page</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration landing page layout tailored for promotions, announcements, and campaign traffic.</p>
+              <button type="button" data-project="Creative Landing Page" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Start Like This</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal showcase-stage showcase-card-item" data-category="restaurant" data-preview-id="cafe">
+          <div class="browser-tilt glass-panel animated-border-card group flex h-full flex-col justify-between rounded-3xl p-4" data-cursor-label="Explore">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#435b73]">Demonstration Example</span>
+                <button type="button" data-fullscreen-target="cafe" class="open-fullscreen-btn pressable rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1e293b] shadow-sm hover:bg-[#1e293b] hover:text-white">
+                  Expand ⤢
+                </button>
+              </div>
+              <div class="preview-scroll-box overflow-hidden rounded-2xl border border-white bg-white">
+                <div class="mockup-inner bg-gradient-to-br from-[#eef2f6] to-[#dce7f2] p-4 text-[#1e293b]">
+                  <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-[#435b73]">
+                    <span>Cafe Demo</span><span>Daily Menu</span>
+                  </div>
+                  <div class="mt-2 text-sm font-bold text-[#1e293b]">Cafe &amp; Bakery Showcase</div>
+                  <div class="mt-3 space-y-1.5 text-[9px]">
+                    <div class="flex justify-between rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+                      <span class="font-semibold">Coffee &amp; Espresso Bar</span>
+                      <span class="text-[#5b7691] font-bold">Daily</span>
+                    </div>
+                    <div class="flex justify-between rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+                      <span class="font-semibold">Fresh Baked Goods</span>
+                      <span class="text-[#5b7691] font-bold">Morning</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-base font-bold text-[#1e293b]">Cafe &amp; Bakery Layout</h3>
+              <p class="mt-1 text-xs text-[#475569]">Demonstration layout for cafes and bakeries highlighting daily offerings, hours, and location info.</p>
+              <button type="button" data-project="Cafe & Bakery Layout" class="explore-project-btn pressable mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-xs font-semibold text-[#1e293b] group-hover:bg-[#1e293b] group-hover:text-white transition">
+                <span>Preview Concept</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Social Media Content Carousel Section -->
+    <section id="social" class="py-14 sm:py-20">
+      <div class="reveal-slide-right mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Social Media Content</div>
+          <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Scroll-Stopping Creative Assets</h2>
+          <p class="mt-2 max-w-xl text-sm text-[#475569]">Hover to spread cards like a studio board and reveal format specs, or click any asset to inspect it fullscreen.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggleAutoCarouselBtn" type="button" class="pressable rounded-xl border border-white bg-white/85 px-3 py-2 text-[11px] font-bold text-[#1e293b] shadow-sm hover:bg-white">
+            Auto: ON
+          </button>
+          <button id="socialPrev" type="button" aria-label="Previous social slide" class="pressable flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white/85 text-[#1e293b] shadow-sm hover:bg-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="socialNext" type="button" aria-label="Next social slide" class="pressable flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white/85 text-[#1e293b] shadow-sm hover:bg-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="socialTrack" class="social-track social-spread-group flex gap-5 overflow-x-auto pb-4">
+        <div class="social-card-item float-slow group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="Instagram Post — Brand Carousel" data-social-desc="Feed carousel layout crafted for product announcements and visual storytelling.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#1e293b] via-[#435b73] to-[#dce7f2]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instagram Post Preview">
+              <rect width="320" height="260" fill="url(#igPostGrad)" />
+              <defs>
+                <linearGradient id="igPostGrad" x1="0" y1="0" x2="320" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="55%" stop-color="#435b73" />
+                  <stop offset="100%" stop-color="#dce7f2" />
+                </linearGradient>
+              </defs>
+              <circle cx="160" cy="96" r="36" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="2" />
+              <path d="M168 82C168 76.5 163.5 73 158 73C152.2 73 148.5 76.8 148.5 82.8C148.5 89 153 91.5 160 93C167.2 94.5 171.5 97.5 171.5 103.8C171.5 110 166.5 114 159.5 114C152.2 114 148 110.2 148 104.5" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" />
+              <rect x="44" y="152" width="232" height="72" rx="16" fill="#ffffff" fill-opacity="0.92" />
+              <text x="160" y="182" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="800">SITE EXPRESS</text>
+              <text x="160" y="203" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">Modern Web &amp; Brand Launch</text>
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#1e293b]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Instagram Post</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Feed Carousel • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+
+        <div class="social-card-item float-alt group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="Instagram Story — Interactive Frame" data-social-desc="Vertical story layout with bold type hierarchy and clear call-to-action framing.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#dce7f2] via-[#eef2f6] to-[#5b7691]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instagram Story Preview">
+              <rect width="320" height="260" fill="#eef2f6" />
+              <rect x="28" y="48" width="264" height="176" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <rect x="48" y="68" width="224" height="12" rx="6" fill="#dce7f2" />
+              <text x="160" y="114" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="18" font-weight="800">ELEGANT DESIGN.</text>
+              <text x="160" y="140" text-anchor="middle" fill="#5b7691" font-family="Inter, sans-serif" font-size="12" font-weight="600">Responsive Story Layout</text>
+              <rect x="105" y="162" width="110" height="32" rx="10" fill="#1e293b" />
+              <text x="160" y="182" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">Explore More</text>
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#1e293b]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Instagram Story</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Vertical Story Frame • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+
+        <div class="social-card-item float-slow group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="TikTok Video Cover — Short-Form Hook" data-social-desc="High-contrast cover art designed for profile grids and short-form feeds.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#1e293b] to-[#5b7691]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TikTok Cover Preview">
+              <rect width="320" height="260" fill="#1e293b" />
+              <rect x="34" y="54" width="156" height="154" rx="18" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25" />
+              <text x="112" y="112" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="800">FUTURISTIC</text>
+              <text x="112" y="134" text-anchor="middle" fill="#dce7f2" font-family="Inter, sans-serif" font-size="17" font-weight="800">CODE.</text>
+              <rect x="204" y="54" width="82" height="154" rx="16" fill="#dce7f2" />
+              <rect x="216" y="72" width="58" height="44" rx="8" fill="#1e293b" />
+              <rect x="216" y="126" width="58" height="10" rx="5" fill="#5b7691" />
+              <rect x="216" y="144" width="42" height="10" rx="5" fill="#94a3b8" />
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#1e293b]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">TikTok Cover</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Short-Form Cover • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+
+        <div class="social-card-item float-alt group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="YouTube Thumbnail — Feature Breakdown" data-social-desc="Widescreen thumbnail composition with icon callouts readable on mobile screens.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#dce7f2] to-[#5b7691]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTube Thumbnail Preview">
+              <rect width="320" height="260" fill="#e6eef6" />
+              <rect x="52" y="52" width="96" height="68" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="100" y="92" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="16" font-weight="800">&lt;/&gt;</text>
+              <rect x="172" y="52" width="96" height="68" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <polyline points="192,98 212,80 226,90 248,68" fill="none" stroke="#435b73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="52" y="134" width="96" height="68" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <rect x="74" y="152" width="52" height="32" rx="6" fill="#dce7f2" stroke="#435b73" stroke-width="2" />
+              <rect x="172" y="134" width="96" height="68" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="215" cy="164" r="14" fill="none" stroke="#435b73" stroke-width="3" />
+              <line x1="225" y1="174" x2="237" y2="186" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#435b73]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">YouTube Thumbnail</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Widescreen Thumbnail • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+
+        <div class="social-card-item float-slow group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="Promotional Ad — Campaign Banner" data-social-desc="Promotional visual built for campaigns and service launches.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#eef2f6] to-[#dce7f2]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Promotional Ad Preview">
+              <rect width="320" height="260" fill="#eef2f6" />
+              <rect x="26" y="46" width="268" height="172" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <text x="160" y="114" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="16" font-weight="800">YOUR DIGITAL</text>
+              <text x="160" y="136" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="16" font-weight="800">ACCELERATOR.</text>
+              <text x="160" y="168" text-anchor="middle" fill="#435b73" font-family="Inter, sans-serif" font-size="11" font-weight="700">Premium. Modern. Express.</text>
+              <rect x="112" y="182" width="96" height="24" rx="12" fill="#1e293b" />
+              <text x="160" y="198" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="700">SITE EXPRESS</text>
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#1e293b]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Promotional Ad</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Campaign Creative • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+
+        <div class="social-card-item float-alt group glass-panel min-w-[260px] shrink-0 cursor-pointer rounded-3xl p-4 sm:min-w-[280px]" data-cursor-label="View" data-social-title="Social Branding — Visual System" data-social-desc="Unified profile visuals and recurring template styling for brand consistency.">
+          <div class="relative h-60 overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#dce7f2] via-[#eef2f6] to-[#ffffff]">
+            <svg viewBox="0 0 320 260" class="h-full w-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Social Branding Preview">
+              <rect width="320" height="260" fill="#eef2f6" />
+              <rect x="88" y="42" width="144" height="144" rx="32" fill="#ffffff" stroke="#dce7f2" stroke-width="3" />
+              <circle cx="160" cy="114" r="48" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M172 94C172 87 166 83 159 83C152 83 147 88 147 95C147 102 153 105 161 107C169 109 174 112 174 119C174 127 168 132 160 132C152 132 146 127 146 120" stroke="#1e293b" stroke-width="5" stroke-linecap="round" fill="none" />
+              <line x1="152" y1="124" x2="168" y2="96" stroke="#5b7691" stroke-width="3.5" stroke-linecap="round" />
+              <text x="160" y="216" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="12" font-weight="800" letter-spacing="2">BRAND IDENTITY</text>
+            </svg>
+            <span class="absolute left-3 top-3 rounded-full bg-[#1e293b]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Social Branding</span>
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-[#1e293b]/92 px-3 py-2 text-[10px] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              Identity System • Click to inspect fullscreen
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Six Core Services Grid -->
+    <section id="services" class="py-14 sm:py-20">
+      <div class="reveal mb-10">
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Core Capabilities</div>
+        <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Six Specialized Digital Services</h2>
+        <p class="mt-2 max-w-xl text-sm text-[#475569]">Clear, focused deliverables across websites, online stores, social media visuals, branding, and promotional creatives.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="svc-draw svc-draw-animate" x="3" y="4" width="18" height="16" rx="3" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <circle cx="6.5" cy="6.5" r="0.8" fill="currentColor" />
+                <circle cx="9.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">Business Website Development</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Structured, responsive business websites that present your services, value proposition, and contact channels clearly.</p>
+          </div>
+          <button type="button" data-service="Business Website Development" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="svc-layout-shift" x="3" y="4" width="18" height="7" rx="2" />
+                <rect class="svc-draw svc-draw-animate" x="3" y="14" width="8" height="6" rx="1.5" />
+                <rect class="svc-draw svc-draw-animate" x="13" y="14" width="8" height="6" rx="1.5" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">Landing Page Development</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Focused campaign and product landing pages built around clear headlines, visual sections, and direct calls to action.</p>
+          </div>
+          <button type="button" data-service="Landing Page Development" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path class="svc-bag-flap" d="M8 8V6a4 4 0 0 1 8 0v2" />
+                <rect class="svc-draw svc-draw-animate" x="4" y="8" width="16" height="12" rx="2.5" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">E-commerce Websites</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Clean online storefront layouts featuring organized product grids, category browsing, and clear item presentation.</p>
+          </div>
+          <button type="button" data-service="E-commerce Website" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="svc-social-spread-a" x="4" y="5" width="11" height="11" rx="2" />
+                <rect class="svc-social-spread-b" x="9" y="9" width="11" height="11" rx="2" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">Social Media Content Creation</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Instagram posts, vertical stories, video covers, and cohesive feed visuals crafted to match your brand aesthetic.</p>
+          </div>
+          <button type="button" data-service="Social Media Content Creation" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path class="svc-draw svc-draw-animate" d="M16 7.5C16 5.5 14 4.5 12 4.5C9.8 4.5 8.5 5.8 8.5 7.6C8.5 9.6 10.2 10.4 12.2 11C14.4 11.6 15.8 12.6 15.8 14.8C15.8 17 14 18.5 11.8 18.5C9.5 18.5 8.2 17.2 8.2 15.4" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">Branding and Visual Identity</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Cohesive color palettes, typography pairing, logo marks, and visual rules that unify your website and social channels.</p>
+          </div>
+          <button type="button" data-service="Branding & Visual Identity" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card group flex flex-col justify-between rounded-3xl p-6 hover:-translate-y-1.5">
+          <div>
+            <div class="svc-anim-icon mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1e293b] shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="svc-draw svc-draw-animate" x="3" y="5" width="18" height="14" rx="2.5" />
+                <polygon class="svc-play-pulse" points="10.5,9.5 15.5,12 10.5,14.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#1e293b]">Advertising Creatives</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#475569]">Promotional banners, campaign visuals, and ad creatives tailored for digital promotions and product launches.</p>
+          </div>
+          <button type="button" data-service="Advertising Creatives" class="learn-more-btn pressable mt-4 self-start text-xs font-bold text-[#435b73] hover:text-[#1e293b]">Learn More →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- From Idea to Website Step Sequence -->
+    <section id="idea-to-site" class="py-14 sm:py-20">
+      <div class="reveal mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Live Build Sequence</div>
+          <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">From Idea to Website</h2>
+          <p class="mt-2 max-w-xl text-sm text-[#475569]">Watch a blank browser window assemble into a structured SITE EXPRESS layout step by step.</p>
+        </div>
+        <button id="replayBuildAnimBtn" type="button" class="pressable inline-flex items-center gap-2 rounded-xl bg-[#1e293b] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#334155]">
+          <span>Replay Animation</span>
+          <span>↻</span>
+        </button>
+      </div>
+
+      <div class="reveal glass-strong animated-border-card rounded-3xl p-5 sm:p-7">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#5b7691]/15 pb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#5b7691]/40"></span>
+          </div>
+          <span id="ideaStepLabel" class="rounded-full bg-[#dce7f2] px-3 py-1 text-[11px] font-bold text-[#1e293b]">Step 1/6: Blank browser window appears</span>
+        </div>
+
+        <div id="ideaBrowserStage" class="builder-stage-part space-y-3 rounded-2xl border border-[#5b7691]/15 bg-[#f8fafc] p-4 sm:p-5">
+          <div id="ideaNavPart" class="builder-stage-part flex items-center justify-between rounded-xl border border-white bg-white/90 px-4 py-2.5 shadow-sm">
+            <span class="text-xs font-extrabold tracking-wider text-[#1e293b]">SITE EXPRESS</span>
+            <div class="hidden sm:flex gap-4 text-[11px] font-medium text-[#475569]">
+              <span>Work</span><span>Services</span><span>Process</span><span>Contact</span>
+            </div>
+            <span class="rounded-lg bg-[#dce7f2] px-2.5 py-1 text-[10px] font-bold text-[#1e293b]">Menu</span>
+          </div>
+
+          <div id="ideaHeroPart" class="builder-stage-part rounded-2xl bg-gradient-to-r from-[#1e293b] via-[#334155] to-[#5b7691] p-5 text-white">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#dce7f2]">Hero Section</div>
+            <div class="mt-1 text-lg font-bold sm:text-xl">Structured Layout &amp; Clear Messaging</div>
+            <div class="mt-1.5 text-xs text-[#dce7f2]">Headline, subcopy, and visual hierarchy slide into place.</div>
+          </div>
+
+          <div id="ideaContentPart" class="builder-stage-part grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-white bg-white p-3.5 shadow-sm">
+              <div class="text-xs font-bold text-[#1e293b]">Visual Block 01</div>
+              <p class="mt-1 text-[11px] text-[#475569]">Balanced spacing and readable type.</p>
+            </div>
+            <div class="rounded-xl border border-white bg-white p-3.5 shadow-sm">
+              <div class="text-xs font-bold text-[#1e293b]">Visual Block 02</div>
+              <p class="mt-1 text-[11px] text-[#475569]">Frosted glass surfaces and subtle depth.</p>
+            </div>
+            <div class="rounded-xl border border-white bg-white p-3.5 shadow-sm">
+              <div class="text-xs font-bold text-[#1e293b]">Visual Block 03</div>
+              <p class="mt-1 text-[11px] text-[#475569]">Responsive across desktop and mobile.</p>
+            </div>
+          </div>
+
+          <div id="ideaCtaPart" class="builder-stage-part flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white bg-[#eef2f6] px-4 py-3">
+            <span class="text-xs font-semibold text-[#1e293b]">Interactive buttons &amp; cards aligned</span>
+            <a href="#builder" class="pressable rounded-xl bg-[#1e293b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#334155]">Try in Project Builder →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Before & After Comparison Slider -->
+    <section id="before-after" class="py-14 sm:py-20">
+      <div class="reveal mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Visual Transformation</div>
+          <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Before &amp; After Comparison</h2>
+          <p class="mt-2 max-w-xl text-sm text-[#475569]">Drag the divider or use the slider below to compare an unpolished layout against a modern SITE EXPRESS presentation.</p>
+        </div>
+        <span class="rounded-full border border-white bg-white/85 px-3 py-1 text-xs font-bold text-[#1e293b]">Split: <span id="baPercentLabel">50%</span></span>
+      </div>
+
+      <div class="reveal glass-strong animated-border-card rounded-3xl p-4 sm:p-6">
+        <div id="baContainer" class="relative h-64 w-full select-none overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-[#eef2f6] via-[#dce7f2] to-[#5b7691] sm:h-72" style="touch-action: none;">
+          <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-7">
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-[#1e293b] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">After • SITE EXPRESS</span>
+              <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[#435b73]">Modern Glass UI</span>
+            </div>
+            <div class="max-w-md rounded-2xl border border-white bg-white/90 p-4 shadow-md backdrop-blur-md">
+              <div class="text-sm font-extrabold text-[#1e293b]">Refined Visual Hierarchy &amp; Motion</div>
+              <p class="mt-1 text-xs text-[#475569]">Cohesive icy-blue and steel-blue surfaces, clear typography, and responsive cards.</p>
+            </div>
+          </div>
+
+          <div id="baBeforeOverlay" class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white bg-[#d8dde3]" style="width: 50%;">
+            <div class="flex h-full w-[680px] max-w-none flex-col justify-between p-5 sm:p-7">
+              <div class="flex items-center justify-between">
+                <span class="rounded border border-[#64748b] bg-[#e2e8f0] px-2.5 py-1 text-[10px] font-bold uppercase text-[#334155]">Before • Basic Layout</span>
+              </div>
+              <div class="max-w-sm border border-[#94a3b8] bg-[#f1f5f9] p-4 font-serif text-[#334155]">
+                <div class="text-sm font-bold underline">Plain Unstyled Page</div>
+                <p class="mt-1 text-xs">Flat boxes, crowded spacing, and minimal visual structure.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="baHandle" class="pointer-events-none absolute inset-y-0 z-20 flex -translate-x-1/2 items-center justify-center" style="left: 50%;">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#1e293b] text-xs font-bold text-white shadow-lg">
+              ⇄
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <label for="baRangeSlider" class="text-xs font-bold text-[#435b73]">Before</label>
+          <input id="baRangeSlider" type="range" min="10" max="90" value="50" class="w-full accent-[#1e293b]" />
+          <label for="baRangeSlider" class="text-xs font-bold text-[#1e293b]">After</label>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Five-Stage Workflow Timeline -->
+    <section id="workflow" class="py-14 sm:py-20">
+      <div class="reveal mb-10">
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">How It Works</div>
+        <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Five-Stage Creative Workflow</h2>
+      </div>
+
+      <div class="relative">
+        <div class="mb-6 hidden h-1.5 w-full overflow-hidden rounded-full bg-white/75 md:block">
+          <div id="timelineProgressLine" class="timeline-line-fill h-full w-0 rounded-full bg-gradient-to-r from-[#5b7691] to-[#1e293b]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="timeline-step reveal glass-panel animated-border-card rounded-3xl p-5">
+            <div class="step-badge mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dce7f2] text-xs font-extrabold text-[#1e293b] transition-all duration-300">01</div>
+            <h3 class="text-sm font-bold text-[#1e293b]">Discovery</h3>
+            <p class="mt-1.5 text-xs text-[#475569]">Review goals, audience, and content needs.</p>
+          </div>
+          <div class="timeline-step reveal glass-panel animated-border-card rounded-3xl p-5">
+            <div class="step-badge mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dce7f2] text-xs font-extrabold text-[#1e293b] transition-all duration-300">02</div>
+            <h3 class="text-sm font-bold text-[#1e293b]">Planning</h3>
+            <p class="mt-1.5 text-xs text-[#475569]">Map page structure, sections, and deliverables.</p>
+          </div>
+          <div class="timeline-step reveal glass-panel animated-border-card rounded-3xl p-5">
+            <div class="step-badge mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dce7f2] text-xs font-extrabold text-[#1e293b] transition-all duration-300">03</div>
+            <h3 class="text-sm font-bold text-[#1e293b]">Design</h3>
+            <p class="mt-1.5 text-xs text-[#475569]">Craft visual layouts, color balance, and motion.</p>
+          </div>
+          <div class="timeline-step reveal glass-panel animated-border-card rounded-3xl p-5">
+            <div class="step-badge mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dce7f2] text-xs font-extrabold text-[#1e293b] transition-all duration-300">04</div>
+            <h3 class="text-sm font-bold text-[#1e293b]">Development</h3>
+            <p class="mt-1.5 text-xs text-[#475569]">Build responsive pages and interactive elements.</p>
+          </div>
+          <div class="timeline-step reveal glass-panel animated-border-card rounded-3xl p-5">
+            <div class="step-badge mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dce7f2] text-xs font-extrabold text-[#1e293b] transition-all duration-300">05</div>
+            <h3 class="text-sm font-bold text-[#1e293b]">Launch</h3>
+            <p class="mt-1.5 text-xs text-[#475569]">Final polish, screen checks, and handoff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Interactive Configurator + Beside Demo Text -->
+    <section id="builder" class="py-14 sm:py-20">
+      <div class="reveal mb-8">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Interactive Configurator</span>
+          <span class="rounded-full border border-white bg-white/85 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#435b73] shadow-sm">demo</span>
+        </div>
+        <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Build Your Project</h2>
+        <p class="mt-2 max-w-xl text-sm text-[#475569]">Configure your project scope, review the live demonstration note beside it, and send your brief directly to the contact form.</p>
+      </div>
+
+      <div class="reveal glass-strong animated-border-card grid grid-cols-1 gap-8 rounded-3xl p-5 sm:p-8 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5">
+          <div>
+            <span class="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">1. Primary Focus</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-focus="Website Development" class="focus-chip pressable rounded-xl border border-[#1e293b] bg-[#1e293b] px-3.5 py-2 text-xs font-semibold text-white">Website Development</button>
+              <button type="button" data-focus="Social Media Content" class="focus-chip pressable rounded-xl border border-[#5b7691]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#1e293b]">Social Media Content</button>
+              <button type="button" data-focus="Website + Social Media" class="focus-chip pressable rounded-xl border border-[#5b7691]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#1e293b]">Website + Social Media</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="builderType" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">2. Website Type</label>
+              <select id="builderType" class="w-full rounded-xl border border-[#5b7691]/25 bg-white px-3.5 py-2.5 text-xs font-medium text-[#1e293b]">
+                <option value="Business Website">Business Website</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="E-commerce Store">E-commerce Store</option>
+                <option value="Personal Portfolio">Personal Portfolio</option>
+                <option value="Restaurant Website">Restaurant Website</option>
+              </select>
+            </div>
+            <div>
+              <label for="builderPages" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">3. Number of Pages</label>
+              <select id="builderPages" class="w-full rounded-xl border border-[#5b7691]/25 bg-white px-3.5 py-2.5 text-xs font-medium text-[#1e293b]">
+                <option value="1 Page">1 Page</option>
+                <option value="3–5 Pages">3–5 Pages</option>
+                <option value="6+ Pages">6+ Pages</option>
+                <option value="Social Assets Only">Social Assets Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">4. Additional Services</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-addon="Social Media Posts & Stories" class="addon-chip pressable rounded-xl border border-[#5b7691]/25 bg-white px-3 py-2 text-xs font-medium text-[#1e293b]">Social Media Posts &amp; Stories</button>
+              <button type="button" data-addon="Branding & Visual Identity" class="addon-chip pressable rounded-xl border border-[#5b7691]/25 bg-white px-3 py-2 text-xs font-medium text-[#1e293b]">Branding &amp; Visual Identity</button>
+              <button type="button" data-addon="Advertising Creatives" class="addon-chip pressable rounded-xl border border-[#5b7691]/25 bg-white px-3 py-2 text-xs font-medium text-[#1e293b]">Advertising Creatives</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="builderNotes" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">5. Project Requirements</label>
+            <textarea id="builderNotes" rows="3" placeholder="Share goals, style references, or launch details..." class="w-full rounded-xl border border-[#5b7691]/25 bg-white px-3.5 py-2.5 text-xs text-[#1e293b]"></textarea>
+          </div>
+        </div>
+
+        <!-- Demo Text Column Beside the Interactive Configurator -->
+        <div class="lg:col-span-3">
+          <div class="flex h-full flex-col justify-between rounded-2xl border border-white bg-gradient-to-br from-[#f8fafc] via-[#eef2f6] to-[#dce7f2] p-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#435b73] shadow-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#5b7691]"></span>
+                Demo Text
+              </span>
+              <h3 class="mt-4 text-lg font-extrabold text-[#1e293b]">Sample Project Brief Demo</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#475569]">
+                This demo text illustrates how a client might outline a new digital launch: a clean multi-section website paired with cohesive social media visuals and clear contact points.
+              </p>
+              <div class="mt-4 space-y-2 rounded-xl border border-white/90 bg-white/80 p-3.5 text-xs text-[#1e293b]">
+                <div class="font-bold text-[#435b73]">Demo Scenario</div>
+                <p class="text-[11px] leading-relaxed text-[#475569]">
+                  “We want a modern business site with 3–5 pages, a bold hero section, mobile-friendly cards, and matching Instagram launch posts.”
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 border-t border-[#5b7691]/15 pt-3 text-[11px] font-medium text-[#435b73]">
+              Adjust options on the left to update your live brief summary.
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Proposal Summary Column -->
+        <div class="lg:col-span-4">
+          <div id="summaryCardBox" class="flex h-full flex-col justify-between rounded-2xl border border-white bg-[#eef2f6]/90 p-5">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#435b73]">
+                <span>Brief Readiness</span>
+                <span id="builderProgressText">35%</span>
+              </div>
+              <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white">
+                <div id="builderProgressBar" class="h-full w-[35%] rounded-full bg-[#1e293b] transition-all duration-300"></div>
+              </div>
+
+              <div class="mt-4 rounded-xl border border-white bg-white p-3.5 shadow-sm">
+                <div class="flex items-center justify-between text-[10px] font-bold text-[#5b7691]">
+                  <span id="livePreviewBadge">Website Development</span>
+                  <span id="livePreviewPages">1 Page</span>
+                </div>
+                <div id="livePreviewHeadline" class="mt-1 text-sm font-extrabold text-[#1e293b]">Business Website</div>
+                <div id="livePreviewSub" class="mt-0.5 text-[11px] text-[#475569]">Tailored architecture • No add-ons selected</div>
+              </div>
+
+              <div class="mt-4 text-xs font-bold uppercase tracking-wider text-[#435b73]">Project Proposal Summary</div>
+              <dl class="mt-3 space-y-2 text-xs">
+                <div class="flex justify-between gap-2 border-b border-[#5b7691]/15 pb-1.5">
+                  <dt class="text-[#64748b]">Focus:</dt>
+                  <dd id="summaryFocus" class="font-bold text-[#1e293b]">Website Development</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-[#5b7691]/15 pb-1.5">
+                  <dt class="text-[#64748b]">Website Type:</dt>
+                  <dd id="summaryType" class="font-bold text-[#1e293b]">Business Website</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-[#5b7691]/15 pb-1.5">
+                  <dt class="text-[#64748b]">Pages:</dt>
+                  <dd id="summaryPages" class="font-bold text-[#1e293b]">1 Page</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-[#64748b]">Add-ons:</dt>
+                  <dd id="summaryAddons" class="text-right font-bold text-[#1e293b]">None selected</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button id="sendBuilderBtn" type="button" class="magnetic pressable mt-6 w-full rounded-xl bg-[#1e293b] px-4 py-3 text-xs font-semibold text-white shadow-md hover:bg-[#334155]">
+              Send Project Request to Contact Form ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Why Choose SITE EXPRESS -->
+    <section id="why-us" class="py-14 sm:py-20">
+      <div class="reveal mb-10">
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Why Choose SITE EXPRESS</div>
+        <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Practical Advantages for Your Brand</h2>
+        <p class="mt-2 max-w-xl text-sm text-[#475569]">Built around clean design, clear communication, and cohesive execution across your website and social channels.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div class="reveal glass-panel animated-border-card rounded-3xl p-6 hover:-translate-y-1">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-sm font-extrabold text-[#1e293b] shadow-sm">01</div>
+          <h3 class="text-base font-bold text-[#1e293b]">Unified Web &amp; Social Visuals</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#475569]">Keep your website, landing pages, Instagram posts, stories, and promotional visuals aligned under one consistent look.</p>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card rounded-3xl p-6 hover:-translate-y-1">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-sm font-extrabold text-[#1e293b] shadow-sm">02</div>
+          <h3 class="text-base font-bold text-[#1e293b]">Responsive &amp; Modern UI</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#475569]">Layouts adapt cleanly across mobile phones, tablets, and desktops with readable typography and smooth interactions.</p>
+        </div>
+
+        <div class="reveal glass-panel animated-border-card rounded-3xl p-6 hover:-translate-y-1">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-sm font-extrabold text-[#1e293b] shadow-sm">03</div>
+          <h3 class="text-base font-bold text-[#1e293b]">Clear Scope &amp; Direct Contact</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#475569]">Start directly with your project brief, customize your scope in the builder, and reach out via email without friction.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Frequently Asked Questions Section (with the two circled items removed) -->
+    <section id="faq" class="py-14 sm:py-20">
+      <div class="reveal mb-8">
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Frequently Asked Questions</div>
+        <h2 class="mask-reveal mt-1 text-3xl font-bold tracking-tight text-[#1e293b] sm:text-4xl">Answers Before We Start</h2>
+      </div>
+
+      <div class="reveal space-y-3">
+        <div class="faq-item glass-panel rounded-2xl px-5 py-4">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-[#1e293b]" aria-expanded="false">
+            <span>How long does a project usually take?</span>
+            <span class="faq-chevron text-xs text-[#435b73]">▼</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="pt-3 text-xs leading-relaxed text-[#475569]">Timelines depend on the number of pages, custom animations, and whether social media or branding assets are included. We agree on a clear schedule during planning once your requirements are reviewed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl px-5 py-4">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-[#1e293b]" aria-expanded="false">
+            <span>How do revisions work during design and development?</span>
+            <span class="faq-chevron text-xs text-[#435b73]">▼</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="pt-3 text-xs leading-relaxed text-[#475569]">We share progress previews at key stages so you can request adjustments to layout, wording, colors, or motion before final wrap-up.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl px-5 py-4">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-[#1e293b]" aria-expanded="false">
+            <span>Will my website work properly on mobile phones and tablets?</span>
+            <span class="faq-chevron text-xs text-[#435b73]">▼</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="pt-3 text-xs leading-relaxed text-[#475569]">Yes. Every layout is built with responsive grids, touch-friendly buttons, and adaptable spacing so it remains clear and easy to use across mobile, tablet, and desktop screens.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl px-5 py-4">
+          <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-[#1e293b]" aria-expanded="false">
+            <span>Do you create social media content in addition to websites?</span>
+            <span class="faq-chevron text-xs text-[#435b73]">▼</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="pt-3 text-xs leading-relaxed text-[#475569]">Yes. SITE EXPRESS creates Instagram posts, vertical stories, video covers, promotional graphics, and cohesive brand visuals alongside websites and landing pages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Direct Contact Form Section -->
+    <section id="contact" class="py-14 sm:py-20">
+      <div class="reveal-slide-left glass-strong animated-border-card relative overflow-hidden rounded-3xl p-5 sm:p-8">
+        <div class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#dce7f2]/60 blur-2xl" aria-hidden="true"></div>
+        <div class="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5b7691]">Direct Inbox</div>
+            <h2 class="mt-1 text-3xl font-bold text-[#1e293b]">Let’s build something remarkable.</h2>
+            <p class="mt-2 text-sm text-[#475569]">
+              Every email inquiry is addressed to <strong>sitesexpre88@gmail.com</strong>. Submitting the form prepares an email draft and opens your email client—it does not send messages automatically in the background.
+            </p>
+
+            <div class="mt-5 rounded-2xl border border-white bg-white/85 p-4">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-[#435b73]">Fixed Receiving Email</span>
+              <div class="mt-2 flex items-center gap-2">
+                <input id="fixedRecipientField" type="email" value="sitesexpre88@gmail.com" readonly aria-readonly="true" class="w-full rounded-xl border border-[#5b7691]/20 bg-[#eef2f6]/70 px-3 py-2.5 text-xs font-semibold text-[#1e293b]" />
+                <button id="copyFixedEmailBtn" type="button" class="pressable rounded-xl border border-white bg-white px-3.5 py-2.5 text-xs font-semibold text-[#1e293b] shadow-sm hover:bg-[#eef2f6]">Copy</button>
+              </div>
+              <p id="fixedEmailStatus" class="mt-2 hidden text-[11px] font-semibold text-[#435b73]"></p>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <form id="canvasInquiryForm" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="canvasSenderName" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">Your Name</label>
+                  <input id="canvasSenderName" type="text" placeholder="Jordan Taylor" class="w-full rounded-xl border border-[#5b7691]/25 bg-white/95 px-3.5 py-2.5 text-sm text-[#1e293b] transition focus:border-[#5b7691] focus:outline-none focus:ring-2 focus:ring-[#5b7691]/20" required />
+                </div>
+                <div>
+                  <label for="canvasSenderEmail" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">Sender Email</label>
+                  <input id="canvasSenderEmail" type="email" placeholder="sender@example.com" class="w-full rounded-xl border border-[#5b7691]/25 bg-white/95 px-3.5 py-2.5 text-sm text-[#1e293b] transition focus:border-[#5b7691] focus:outline-none focus:ring-2 focus:ring-[#5b7691]/20" required />
+                </div>
+              </div>
+
+              <div>
+                <label for="canvasProjectType" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">Project Type</label>
+                <select id="canvasProjectType" class="w-full rounded-xl border border-[#5b7691]/25 bg-white/95 px-3.5 py-2.5 text-sm text-[#1e293b] transition focus:border-[#5b7691] focus:outline-none focus:ring-2 focus:ring-[#5b7691]/20">
+                  <option value="Business Website Development">Business Website Development</option>
+                  <option value="Landing Page Development">Landing Page Development</option>
+                  <option value="E-commerce Website">E-commerce Website</option>
+                  <option value="Social Media Content Creation">Social Media Content Creation</option>
+                  <option value="Branding & Visual Identity">Branding &amp; Visual Identity</option>
+                  <option value="Advertising Creatives">Advertising Creatives</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="canvasMessage" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#435b73]">Message</label>
+                <textarea id="canvasMessage" rows="4" placeholder="Tell us about your website, social media, or branding project..." class="w-full rounded-xl border border-[#5b7691]/25 bg-white/95 px-3.5 py-2.5 text-sm text-[#1e293b] transition focus:border-[#5b7691] focus:outline-none focus:ring-2 focus:ring-[#5b7691]/20" required></textarea>
+              </div>
+
+              <button type="submit" class="magnetic pressable w-full rounded-xl bg-[#1e293b] px-5 py-3.5 text-sm font-semibold text-[#f8fafc] shadow-lg shadow-[#1e293b]/15 hover:bg-[#334155]">
+                Prepare Email Draft to sitesexpre88@gmail.com
+              </button>
+
+              <div id="canvasFormNotice" class="hidden rounded-2xl border border-white bg-[#dce7f2]/85 p-4 text-xs text-[#1e293b]" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative mt-4 mb-16 md:mb-4 overflow-hidden rounded-3xl border border-white/80 bg-white/55 px-5 py-8 text-xs text-[#64748b] backdrop-blur-md">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <a href="#hero" class="brand-trigger inline-flex items-center gap-2.5 text-[#1e293b] hover:opacity-85 transition">
+          <span class="logo-mark flex h-8 w-8 items-center justify-center rounded-xl border border-white bg-white shadow-sm">
+            <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M31.5 15.5C31.5 12.7 28.4 11 24 11C19.3 11 16.5 13.1 16.5 16.2C16.5 19.4 19.6 20.8 24.4 21.8C29.4 22.9 32.5 24.6 32.5 28.4C32.5 32.2 29.1 34.5 24 34.5C18.7 34.5 15.5 32.3 15.5 29" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M21 29L27 16.5" stroke="#5B7691" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span><strong class="tracking-wider text-[#1e293b]">SITE EXPRESS</strong> — Modern Web &amp; Digital Studio</span>
+        </a>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#showcase" class="font-medium text-[#475569] transition hover:text-[#1e293b]">Showcase</a>
+          <a href="#services" class="font-medium text-[#475569] transition hover:text-[#1e293b]">Services</a>
+          <a href="#builder" class="font-medium text-[#475569] transition hover:text-[#1e293b]">Build Project</a>
+          <div>Receiving email: <strong class="text-[#1e293b]">sitesexpre88@gmail.com</strong></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Preview Modal -->
+  <div id="fullscreenPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1e293b]/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="fullscreenModalTitle">
+    <div class="glass-strong relative w-full max-w-3xl overflow-hidden rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center justify-between border-b border-[#5b7691]/15 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#5b7691]">Demonstration Preview</span>
+          <h3 id="fullscreenModalTitle" class="text-lg font-bold text-[#1e293b]">Preview</h3>
+        </div>
+        <button id="closeFullscreenModalBtn" type="button" class="pressable rounded-xl bg-[#1e293b] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#334155]">
+          Close ✕
+        </button>
+      </div>
+      <div id="fullscreenModalBody" class="mt-4 max-h-[65vh] overflow-y-auto rounded-2xl border border-white bg-[#eef2f6] p-5 text-[#1e293b]"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initSiteExpressAgency() {
+      const FIXED_EMAIL = "sitesexpre88@gmail.com";
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+      // Dismiss page preloader once document finishes loading or fallback timeout triggers
+      const loader = document.getElementById("pageLoader");
+      let loaderDismissed = false;
+      function revealPage() {
+        if (loaderDismissed) return;
+        loaderDismissed = true;
+        if (loader) loader.classList.add("loader-hidden");
+        document.body.classList.add("page-ready");
+        const activeLink = document.querySelector(".nav-link.active");
+        if (activeLink) moveNavIndicator(activeLink);
+      }
+      window.addEventListener("load", function () {
+        setTimeout(revealPage, 360);
+      });
+      if (document.readyState === "complete") {
+        setTimeout(revealPage, 200);
+      }
+      setTimeout(revealPage, 1600);
+
+      // Scroll progress bar, navigation pill sync, parallax shapes, and workflow timeline progress
+      const scrollProgress = document.getElementById("scrollProgress");
+      const stickyNav = document.getElementById("stickyNav");
+      const timelineLine = document.getElementById("timelineProgressLine");
+      const timelineSteps = document.querySelectorAll(".timeline-step");
+      const parallaxEls = document.querySelectorAll("[data-parallax]");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const navIndicator = document.getElementById("navIndicator");
+      const navLinksContainer = document.getElementById("navLinksContainer");
+      const trackedSections = ["showcase", "social", "services", "idea-to-site", "before-after", "workflow", "builder", "faq", "contact"]
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      let navClickLock = false;
+      let navClickTimer = null;
+
+      function moveNavIndicator(targetLink) {
+        if (!navIndicator || !navLinksContainer || !targetLink) {
+          if (navIndicator) navIndicator.style.opacity = "0";
+          return;
+        }
+        const parentRect = navLinksContainer.getBoundingClientRect();
+        const linkRect = targetLink.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+        navIndicator.style.opacity = "1";
+        navIndicator.style.width = linkRect.width + "px";
+        navIndicator.style.transform = "translateX(" + (linkRect.left - parentRect.left) + "px)";
+      }
+
+      function setActiveNavLink(id) {
+        let matched = null;
+        navLinks.forEach(function (link) {
+          const isMatch = link.dataset.section === id;
+          link.classList.toggle("active", isMatch);
+          if (isMatch) matched = link;
+        });
+        moveNavIndicator(matched);
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          navClickLock = true;
+          clearTimeout(navClickTimer);
+          setActiveNavLink(link.dataset.section);
+          navClickTimer = setTimeout(function () {
+            navClickLock = false;
+          }, 700);
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        const activeLink = document.querySelector(".nav-link.active");
+        if (activeLink) moveNavIndicator(activeLink);
+      });
+
+      let scrollTicking = false;
+      function updateScrollState() {
+        scrollTicking = false;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (scrollProgress) scrollProgress.style.width = pct + "%";
+
+        if (stickyNav) {
+          if (scrollTop > 18) {
+            stickyNav.classList.add("bg-white/90", "shadow-lg");
+          } else {
+            stickyNav.classList.remove("bg-white/90", "shadow-lg");
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          parallaxEls.forEach(function (el) {
+            const factor = parseFloat(el.dataset.parallax || "0.02");
+            el.style.transform = "translate3d(0, " + (scrollTop * factor).toFixed(1) + "px, 0)";
+          });
+        }
+
+        if (!navClickLock) {
+          let activeId = "";
+          trackedSections.forEach(function (sec) {
+            if (scrollTop >= sec.offsetTop - 160) activeId = sec.id;
+          });
+          setActiveNavLink(activeId);
+        }
+
+        const workflowSec = document.getElementById("workflow");
+        if (workflowSec && timelineLine) {
+          const rect = workflowSec.getBoundingClientRect();
+          const viewH = window.innerHeight;
+          const progress = Math.max(0, Math.min(1, (viewH - rect.top - 120) / (rect.height + 80)));
+          timelineLine.style.width = (progress * 100) + "%";
+          timelineSteps.forEach(function (step, idx) {
+            step.classList.toggle("step-active", progress >= (idx + 0.15) / timelineSteps.length);
+          });
+        }
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollState);
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      // Mobile drawer toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isHidden = mobileDrawer.classList.toggle("hidden");
+          mobileDrawer.classList.toggle("flex", !isHidden);
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileDrawer.classList.add("hidden");
+            mobileDrawer.classList.remove("flex");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Intersection observers for reveal blocks and numeric stat counters
+      const revealEls = document.querySelectorAll(".reveal, .reveal-slide-left, .reveal-slide-right, .mask-reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else if (entry.boundingClientRect.top > 0) {
+              entry.target.classList.remove("is-visible");
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { obs.observe(el); });
+
+        const counterObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.target || "0", 10);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 24));
+            const timer = setInterval(function () {
+              current += step;
+              if (current >= target) {
+                el.textContent = String(target);
+                clearInterval(timer);
+              } else {
+                el.textContent = String(current);
+              }
+            }, 35);
+            counterObs.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        document.querySelectorAll(".counter").forEach(function (c) { counterObs.observe(c); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+        document.querySelectorAll(".counter").forEach(function (c) {
+          c.textContent = c.dataset.target || "0";
+        });
+      }
+
+      // Ambient background particle canvas with pointer repulsion
+      const pCanvas = document.getElementById("particleCanvas");
+      if (pCanvas && !prefersReducedMotion) {
+        const ctx = pCanvas.getContext("2d");
+        let w = 0, h = 0;
+        const dots = [];
+        let mousePosX = -999, mousePosY = -999;
+
+        function resizeCanvas() {
+          w = pCanvas.width = window.innerWidth;
+          h = pCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("mousemove", function (e) {
+          mousePosX = e.clientX;
+          mousePosY = e.clientY;
+        }, { passive: true });
+
+        for (let i = 0; i < 26; i++) {
+          dots.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2.2 + 0.8,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22
+          });
+        }
+
+        function drawParticles() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(91, 118, 145, 0.36)";
+          dots.forEach(function (d) {
+            const dx = d.x - mousePosX;
+            const dy = d.y - mousePosY;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0 && dist < 110) {
+              d.x += (dx / dist) * 0.45;
+              d.y += (dy / dist) * 0.45;
+            }
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.x < 0 || d.x > w) d.vx *= -1;
+            if (d.y < 0 || d.y > h) d.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(drawParticles);
+        }
+        requestAnimationFrame(drawParticles);
+      }
+
+      // Custom pointer badge & spotlight tracking
+      const cursor = document.getElementById("customCursor");
+      const cursorTrail = document.getElementById("cursorTrail");
+      const cursorSpotlight = document.getElementById("cursorSpotlight");
+      let trailX = 0, trailY = 0, targetX = 0, targetY = 0;
+
+      if (isFinePointer && !prefersReducedMotion && cursor) {
+        window.addEventListener("mousemove", function (e) {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          cursor.classList.add("cursor-active");
+          if (cursorTrail) cursorTrail.classList.add("cursor-active");
+          if (cursorSpotlight) {
+            cursorSpotlight.classList.add("cursor-active");
+            cursorSpotlight.style.left = targetX + "px";
+            cursorSpotlight.style.top = targetY + "px";
+          }
+          cursor.style.left = targetX + "px";
+          cursor.style.top = targetY + "px";
+        }, { passive: true });
+
+        function animateTrail() {
+          trailX += (targetX - trailX) * 0.16;
+          trailY += (targetY - trailY) * 0.16;
+          if (cursorTrail) {
+            cursorTrail.style.left = trailX + "px";
+            cursorTrail.style.top = trailY + "px";
+          }
+          requestAnimationFrame(animateTrail);
+        }
+        requestAnimationFrame(animateTrail);
+
+        document.querySelectorAll("a, button, input, select, textarea, [data-cursor-label]").forEach(function (el) {
+          const customLabel = el.getAttribute("data-cursor-label");
+          el.addEventListener("mouseenter", function () {
+            if (customLabel) {
+              cursor.textContent = customLabel;
+              cursor.classList.add("cursor-badge");
+              cursor.classList.remove("cursor-hover");
+            } else {
+              cursor.textContent = "";
+              cursor.classList.remove("cursor-badge");
+              cursor.classList.add("cursor-hover");
+            }
+          });
+          el.addEventListener("mouseleave", function () {
+            cursor.textContent = "";
+            cursor.classList.remove("cursor-hover", "cursor-badge");
+          });
+        });
+      }
+
+      // 3D tilt on browser showcase cards based on pointer position
+      if (isFinePointer && !prefersReducedMotion) {
+        document.querySelectorAll(".browser-tilt").forEach(function (card) {
+          card.addEventListener("mousemove", function (e) {
+            const rect = card.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            const normX = (e.clientX - rect.left) / rect.width - 0.5;
+            const normY = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotY = (normX * 10).toFixed(2);
+            const rotX = (-normY * 10).toFixed(2);
+            card.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+          });
+          card.addEventListener("mouseleave", function () {
+            card.style.transform = "rotateX(0deg) rotateY(0deg)";
+          });
+        });
+      }
+
+      // Click ripple feedback on interactive buttons
+      document.querySelectorAll(".pressable").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          if (prefersReducedMotion) return;
+          const rect = el.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const ripple = document.createElement("span");
+          const isDark = el.classList.contains("bg-[#1e293b]");
+          ripple.className = "ripple-effect" + (isDark ? "" : " ripple-dark");
+          ripple.style.width = size + "px";
+          ripple.style.height = size + "px";
+          ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+          ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+          el.appendChild(ripple);
+          ripple.addEventListener("animationend", function () { ripple.remove(); });
+        });
+      });
+
+      // Social media horizontal carousel controls & drag-to-scroll
+      const socialTrack = document.getElementById("socialTrack");
+      const socialPrev = document.getElementById("socialPrev");
+      const socialNext = document.getElementById("socialNext");
+      const toggleAutoCarouselBtn = document.getElementById("toggleAutoCarouselBtn");
+      let autoCarouselEnabled = true;
+
+      if (socialTrack) {
+        let isDown = false, startX = 0, scrollLeft = 0;
+        socialTrack.addEventListener("mousedown", function (e) {
+          isDown = true;
+          socialTrack.classList.add("dragging");
+          startX = e.pageX - socialTrack.offsetLeft;
+          scrollLeft = socialTrack.scrollLeft;
+        });
+        window.addEventListener("mouseup", function () {
+          isDown = false;
+          socialTrack.classList.remove("dragging");
+        });
+        socialTrack.addEventListener("mousemove", function (e) {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - socialTrack.offsetLeft;
+          socialTrack.scrollLeft = scrollLeft - (x - startX) * 1.3;
+        });
+        if (socialPrev) socialPrev.addEventListener("click", function () { socialTrack.scrollLeft -= 300; });
+        if (socialNext) socialNext.addEventListener("click", function () { socialTrack.scrollLeft += 300; });
+
+        if (toggleAutoCarouselBtn) {
+          toggleAutoCarouselBtn.addEventListener("click", function () {
+            autoCarouselEnabled = !autoCarouselEnabled;
+            toggleAutoCarouselBtn.textContent = autoCarouselEnabled ? "Auto: ON" : "Auto: OFF";
+          });
+        }
+
+        setInterval(function () {
+          if (!autoCarouselEnabled || isDown || prefersReducedMotion) return;
+          if (socialTrack.scrollLeft + socialTrack.clientWidth >= socialTrack.scrollWidth - 8) {
+            socialTrack.scrollLeft = 0;
+          } else {
+            socialTrack.scrollLeft += 290;
+          }
+        }, 4200);
+      }
+
+      // Showcase filtering and fullscreen preview modal
+      const fsModal = document.getElementById("fullscreenPreviewModal");
+      const fsTitle = document.getElementById("fullscreenModalTitle");
+      const fsBody = document.getElementById("fullscreenModalBody");
+      const closeFsBtn = document.getElementById("closeFullscreenModalBtn");
+
+      const previewCatalog = {
+        restaurant: {
+          title: "Restaurant — Demonstration Dining Layout",
+          html: "<div class='rounded-2xl bg-gradient-to-br from-[#1e293b] to-[#435b73] p-6 text-white'><div class='text-xs uppercase tracking-widest text-[#dce7f2]'>Demonstration Example • Hospitality</div><h4 class='mt-1 text-2xl font-bold'>Seasonal Kitchen &amp; Table Showcase</h4><p class='mt-2 text-sm text-[#dce7f2]'>Demonstration structure for menu sections, daily specials, operating hours, and booking inquiries.</p><div class='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3'><div class='rounded-xl bg-white/15 p-3.5 text-xs'><strong>Menu Highlights</strong><p class='mt-1 text-[#dce7f2]'>Structured dish listings</p></div><div class='rounded-xl bg-white/15 p-3.5 text-xs'><strong>Service Hours</strong><p class='mt-1 text-[#dce7f2]'>Clear dining schedule</p></div><div class='rounded-xl bg-white/15 p-3.5 text-xs'><strong>Guest Inquiries</strong><p class='mt-1 text-[#dce7f2]'>Direct contact path</p></div></div></div>"
+        },
+        ecommerce: {
+          title: "E-commerce Website — Demonstration Storefront",
+          html: "<div class='rounded-2xl bg-gradient-to-br from-[#2d3b4e] to-[#5b7691] p-6 text-white'><div class='text-xs uppercase tracking-widest text-[#dce7f2]'>Demonstration Example • Online Store</div><h4 class='mt-1 text-2xl font-bold'>Product Grid &amp; Category Layout</h4><p class='mt-2 text-sm text-[#dce7f2]'>Demonstration storefront layout highlighting featured products, categories, and clear visual hierarchy.</p><div class='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2'><div class='rounded-xl bg-white/15 p-4 text-xs'><strong>Featured Product Card</strong><p class='mt-1 text-[#dce7f2]'>Image, title, and action layout</p></div><div class='rounded-xl bg-white/15 p-4 text-xs'><strong>Category Filtering</strong><p class='mt-1 text-[#dce7f2]'>Organized collection sections</p></div></div></div>"
+        },
+        business: {
+          title: "Modern Business Website — Demonstration Layout",
+          html: "<div class='rounded-2xl bg-white p-6 text-[#1e293b]'><div class='text-xs font-bold uppercase tracking-widest text-[#5b7691]'>Demonstration Example • Business</div><h4 class='mt-1 text-2xl font-bold'>Service Overview &amp; Company Hub</h4><p class='mt-2 text-sm text-[#475569]'>Demonstration layout built to present core business services, capabilities, and inquiry options clearly.</p><div class='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3'><div class='rounded-xl bg-[#eef2f6] p-3.5 text-xs'><strong>Service Cards</strong><p class='mt-1 text-[#475569]'>Clear offering summaries</p></div><div class='rounded-xl bg-[#eef2f6] p-3.5 text-xs'><strong>Process Flow</strong><p class='mt-1 text-[#475569]'>Step-by-step overview</p></div><div class='rounded-xl bg-[#eef2f6] p-3.5 text-xs'><strong>Direct Contact</strong><p class='mt-1 text-[#475569]'>Easy inquiry routing</p></div></div></div>"
+        },
+        portfolio: {
+          title: "Personal Portfolio — Demonstration Showcase",
+          html: "<div class='rounded-2xl bg-gradient-to-br from-[#334155] to-[#1e293b] p-6 text-white'><div class='text-xs uppercase tracking-widest text-[#dce7f2]'>Demonstration Example • Portfolio</div><h4 class='mt-1 text-2xl font-bold'>Selected Work &amp; Project Grid</h4><p class='mt-2 text-sm text-[#dce7f2]'>Demonstration portfolio format for showcasing creative work, disciplines, and contact links.</p><div class='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2'><div class='rounded-xl border border-white/20 bg-white/10 p-4 text-xs'><strong>Case Study Tile</strong><p class='mt-1 text-[#dce7f2]'>Visual summary &amp; role</p></div><div class='rounded-xl border border-white/20 bg-white/15 p-4 text-xs'><strong>Work Archive</strong><p class='mt-1 text-[#dce7f2]'>Organized project cards</p></div></div></div>"
+        },
+        landing: {
+          title: "Creative Landing Page — Demonstration Layout",
+          html: "<div class='rounded-2xl bg-gradient-to-r from-[#1e293b] via-[#334155] to-[#5b7691] p-6 text-white'><div class='text-xs uppercase tracking-widest text-[#dce7f2]'>Demonstration Example • Landing Page</div><h4 class='mt-1 text-2xl font-bold'>Campaign &amp; Launch Landing Flow</h4><p class='mt-2 text-sm text-[#dce7f2]'>Demonstration landing page structured around a clear value statement, highlights, and primary action.</p></div>"
+        },
+        cafe: {
+          title: "Cafe & Bakery Layout — Demonstration Concept",
+          html: "<div class='rounded-2xl bg-gradient-to-br from-[#eef2f6] to-[#dce7f2] p-6 text-[#1e293b]'><div class='text-xs font-bold uppercase tracking-widest text-[#435b73]'>Demonstration Example • Cafe &amp; Bakery</div><h4 class='mt-1 text-2xl font-bold'>Daily Offerings &amp; Hours Layout</h4><p class='mt-2 text-sm text-[#475569]'>Demonstration hospitality layout presenting menu highlights, opening hours, and location details.</p></div>"
+        }
+      };
+
+      document.querySelectorAll(".showcase-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".showcase-filter-btn").forEach(function (b) {
+            b.classList.remove("bg-[#1e293b]", "text-white");
+            b.classList.add("border", "border-white", "bg-white/85", "text-[#1e293b]");
+          });
+          btn.classList.remove("border", "border-white", "bg-white/85", "text-[#1e293b]");
+          btn.classList.add("bg-[#1e293b]", "text-white");
+
+          document.querySelectorAll(".showcase-card-item").forEach(function (card) {
+            const cat = card.getAttribute("data-category");
+            const show = filter === "all" || cat === filter;
+            card.style.display = show ? "" : "none";
+          });
+        });
+      });
+
+      function openFullscreenModal(title, bodyHtml) {
+        if (!fsModal || !fsTitle || !fsBody) return;
+        fsTitle.textContent = title;
+        fsBody.innerHTML = "<div class='mb-3 flex items-center gap-2 text-[11px] font-bold text-[#435b73]'><span class='h-2 w-2 rounded-full bg-[#5b7691]'></span><span>Demonstration Preview</span></div>" + bodyHtml;
+        fsModal.classList.remove("hidden");
+        fsModal.classList.add("flex");
+      }
+
+      document.querySelectorAll(".open-fullscreen-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const key = btn.getAttribute("data-fullscreen-target") || "business";
+          const item = previewCatalog[key] || previewCatalog.business;
+          openFullscreenModal(item.title, item.html);
+        });
+      });
+
+      document.querySelectorAll(".social-card-item").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const title = card.getAttribute("data-social-title") || "Social Media Asset";
+          const desc = card.getAttribute("data-social-desc") || "";
+          const svgEl = card.querySelector("svg");
+          const svgMarkup = svgEl ? svgEl.outerHTML : "";
+          openFullscreenModal(
+            title,
+            "<div class='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center'><div class='overflow-hidden rounded-2xl border border-white bg-white'>" + svgMarkup + "</div><div><h4 class='text-base font-bold text-[#1e293b]'>" + title + "</h4><p class='mt-2 text-xs leading-relaxed text-[#475569]'>" + desc + "</p></div></div>"
+          );
+        });
+      });
+
+      if (closeFsBtn && fsModal) {
+        closeFsBtn.addEventListener("click", function () {
+          fsModal.classList.add("hidden");
+          fsModal.classList.remove("flex");
+        });
+        fsModal.addEventListener("click", function (e) {
+          if (e.target === fsModal) {
+            fsModal.classList.add("hidden");
+            fsModal.classList.remove("flex");
+          }
+        });
+      }
+
+      // Step-by-step "From Idea to Website" sequence
+      const ideaBrowserStage = document.getElementById("ideaBrowserStage");
+      const ideaNavPart = document.getElementById("ideaNavPart");
+      const ideaHeroPart = document.getElementById("ideaHeroPart");
+      const ideaContentPart = document.getElementById("ideaContentPart");
+      const ideaCtaPart = document.getElementById("ideaCtaPart");
+      const ideaStepLabel = document.getElementById("ideaStepLabel");
+      const replayBuildAnimBtn = document.getElementById("replayBuildAnimBtn");
+      let buildTimers = [];
+
+      function clearBuildTimers() {
+        buildTimers.forEach(function (t) { clearTimeout(t); });
+        buildTimers = [];
+      }
+
+      function runIdeaToWebsiteSequence() {
+        clearBuildTimers();
+        const parts = [ideaBrowserStage, ideaNavPart, ideaHeroPart, ideaContentPart, ideaCtaPart];
+        if (prefersReducedMotion) {
+          parts.forEach(function (p) { if (p) p.classList.add("stage-visible", "stage-polished"); });
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 6/6: Complete SITE EXPRESS design ready";
+          return;
+        }
+        parts.forEach(function (p) {
+          if (p) p.classList.remove("stage-visible", "stage-polished");
+        });
+        if (ideaStepLabel) ideaStepLabel.textContent = "Step 1/6: Blank browser window appears";
+
+        buildTimers.push(setTimeout(function () {
+          if (ideaBrowserStage) ideaBrowserStage.classList.add("stage-visible");
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 2/6: Navigation bar gets created";
+        }, 200));
+
+        buildTimers.push(setTimeout(function () {
+          if (ideaNavPart) ideaNavPart.classList.add("stage-visible");
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 3/6: Hero section slides into place";
+        }, 650));
+
+        buildTimers.push(setTimeout(function () {
+          if (ideaHeroPart) ideaHeroPart.classList.add("stage-visible");
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 4/6: Images and content appear";
+        }, 1150));
+
+        buildTimers.push(setTimeout(function () {
+          if (ideaContentPart) ideaContentPart.classList.add("stage-visible");
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 5/6: Buttons and cards animate into position";
+        }, 1650));
+
+        buildTimers.push(setTimeout(function () {
+          if (ideaCtaPart) ideaCtaPart.classList.add("stage-visible");
+          if (ideaStepLabel) ideaStepLabel.textContent = "Step 6/6: Complete SITE EXPRESS design ready";
+        }, 2150));
+
+        buildTimers.push(setTimeout(function () {
+          parts.forEach(function (p) { if (p) p.classList.add("stage-polished"); });
+        }, 2450));
+      }
+
+      const ideaSec = document.getElementById("idea-to-site");
+      if (ideaSec && "IntersectionObserver" in window && !prefersReducedMotion) {
+        let hasPlayedOnce = false;
+        const ideaObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !hasPlayedOnce) {
+              hasPlayedOnce = true;
+              runIdeaToWebsiteSequence();
+            }
+          });
+        }, { threshold: 0.25 });
+        ideaObs.observe(ideaSec);
+      } else {
+        runIdeaToWebsiteSequence();
+      }
+
+      if (replayBuildAnimBtn) {
+        replayBuildAnimBtn.addEventListener("click", runIdeaToWebsiteSequence);
+      }
+
+      // Before & After comparison split controls
+      const baContainer = document.getElementById("baContainer");
+      const baBeforeOverlay = document.getElementById("baBeforeOverlay");
+      const baHandle = document.getElementById("baHandle");
+      const baRangeSlider = document.getElementById("baRangeSlider");
+      const baPercentLabel = document.getElementById("baPercentLabel");
+
+      function setBeforeAfterSplit(percent) {
+        const clamped = Math.max(10, Math.min(90, percent));
+        if (baBeforeOverlay) baBeforeOverlay.style.width = clamped + "%";
+        if (baHandle) baHandle.style.left = clamped + "%";
+        if (baRangeSlider) baRangeSlider.value = String(clamped);
+        if (baPercentLabel) baPercentLabel.textContent = Math.round(clamped) + "%";
+      }
+
+      if (baRangeSlider) {
+        baRangeSlider.addEventListener("input", function () {
+          setBeforeAfterSplit(parseFloat(baRangeSlider.value));
+        });
+      }
+
+      if (baContainer) {
+        let scrubbing = false;
+        function updateFromClientX(clientX) {
+          const rect = baContainer.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setBeforeAfterSplit(pct);
+        }
+        baContainer.addEventListener("pointerdown", function (e) {
+          scrubbing = true;
+          updateFromClientX(e.clientX);
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!scrubbing) return;
+          updateFromClientX(e.clientX);
+        });
+        window.addEventListener("pointerup", function () {
+          scrubbing = false;
+        });
+      }
+
+      // Interactive project configurator & proposal summary
+      let selectedFocus = "Website Development";
+      const selectedAddons = new Set();
+      const builderType = document.getElementById("builderType");
+      const builderPages = document.getElementById("builderPages");
+      const builderNotes = document.getElementById("builderNotes");
+      const summaryFocus = document.getElementById("summaryFocus");
+      const summaryType = document.getElementById("summaryType");
+      const summaryPages = document.getElementById("summaryPages");
+      const summaryAddons = document.getElementById("summaryAddons");
+      const livePreviewBadge = document.getElementById("livePreviewBadge");
+      const livePreviewPages = document.getElementById("livePreviewPages");
+      const livePreviewHeadline = document.getElementById("livePreviewHeadline");
+      const livePreviewSub = document.getElementById("livePreviewSub");
+      const builderProgressBar = document.getElementById("builderProgressBar");
+      const builderProgressText = document.getElementById("builderProgressText");
+      const summaryCardBox = document.getElementById("summaryCardBox");
+
+      function refreshSummary() {
+        const typeVal = builderType ? builderType.value : "Business Website";
+        const pagesVal = builderPages ? builderPages.value : "1 Page";
+        const addonsArr = Array.from(selectedAddons);
+        const notesVal = builderNotes ? builderNotes.value.trim() : "";
+
+        if (summaryFocus) summaryFocus.textContent = selectedFocus;
+        if (summaryType) summaryType.textContent = typeVal;
+        if (summaryPages) summaryPages.textContent = pagesVal;
+        if (summaryAddons) {
+          summaryAddons.textContent = addonsArr.length ? addonsArr.join(", ") : "None selected";
+        }
+        if (livePreviewBadge) livePreviewBadge.textContent = selectedFocus;
+        if (livePreviewPages) livePreviewPages.textContent = pagesVal;
+        if (livePreviewHeadline) livePreviewHeadline.textContent = typeVal;
+        if (livePreviewSub) {
+          livePreviewSub.textContent = addonsArr.length
+            ? "Includes: " + addonsArr.join(" • ")
+            : "Tailored structure • No add-ons selected";
+        }
+
+        let pct = 35;
+        if (typeVal !== "Business Website" || pagesVal !== "1 Page") pct += 20;
+        pct += Math.min(25, addonsArr.length * 10);
+        if (notesVal.length > 0) pct += 20;
+        pct = Math.min(100, pct);
+
+        if (builderProgressBar) builderProgressBar.style.width = pct + "%";
+        if (builderProgressText) builderProgressText.textContent = pct + "%";
+
+        if (summaryCardBox && !prefersReducedMotion) {
+          summaryCardBox.classList.remove("success-animate");
+          void summaryCardBox.offsetWidth;
+          summaryCardBox.classList.add("success-animate");
+        }
+      }
+
+      document.querySelectorAll(".focus-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          selectedFocus = chip.dataset.focus || "Website Development";
+          document.querySelectorAll(".focus-chip").forEach(function (c) {
+            c.classList.remove("bg-[#1e293b]", "text-white", "border-[#1e293b]");
+            c.classList.add("bg-white", "text-[#1e293b]", "border-[#5b7691]/25");
+          });
+          chip.classList.add("bg-[#1e293b]", "text-white", "border-[#1e293b]");
+          chip.classList.remove("bg-white", "text-[#1e293b]", "border-[#5b7691]/25");
+          refreshSummary();
+        });
+      });
+
+      document.querySelectorAll(".addon-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const val = chip.dataset.addon;
+          if (!val) return;
+          if (selectedAddons.has(val)) {
+            selectedAddons.delete(val);
+            chip.classList.remove("bg-[#dce7f2]", "border-[#5b7691]");
+          } else {
+            selectedAddons.add(val);
+            chip.classList.add("bg-[#dce7f2]", "border-[#5b7691]");
+          }
+          refreshSummary();
+        });
+      });
+
+      if (builderType) builderType.addEventListener("change", refreshSummary);
+      if (builderPages) builderPages.addEventListener("change", refreshSummary);
+      if (builderNotes) builderNotes.addEventListener("input", refreshSummary);
+
+      // Transfer configurator brief, demo/service selection into contact form
+      const sendBuilderBtn = document.getElementById("sendBuilderBtn");
+      const contactMsg = document.getElementById("canvasMessage");
+      const contactType = document.getElementById("canvasProjectType");
+      const contactSection = document.getElementById("contact");
+
+      function scrollToContact() {
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      }
+
+      if (sendBuilderBtn) {
+        sendBuilderBtn.addEventListener("click", function () {
+          const addonsList = selectedAddons.size ? Array.from(selectedAddons).join(", ") : "None";
+          const notes = builderNotes && builderNotes.value.trim() ? builderNotes.value.trim() : "N/A";
+          if (contactMsg) {
+            contactMsg.value =
+              "Project Brief:\n" +
+              "- Focus: " + selectedFocus + "\n" +
+              "- Website Type: " + (builderType ? builderType.value : "") + "\n" +
+              "- Estimated Pages: " + (builderPages ? builderPages.value : "") + "\n" +
+              "- Add-ons: " + addonsList + "\n" +
+              "- Requirements: " + notes;
+          }
+          scrollToContact();
+        });
+      }
+
+      document.querySelectorAll(".explore-project-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const project = btn.dataset.project || "Website Layout";
+          if (contactMsg) {
+            contactMsg.value = "Hi SITE EXPRESS, I'd like to explore a layout similar to the " + project + " demonstration.";
+          }
+          scrollToContact();
+        });
+      });
+
+      document.querySelectorAll(".learn-more-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const svc = btn.dataset.service || "Business Website Development";
+          if (contactType) contactType.value = svc;
+          if (contactMsg) {
+            contactMsg.value = "Hi SITE EXPRESS, I'd like to learn more about " + svc + ".";
+          }
+          scrollToContact();
+        });
+      });
+
+      // FAQ accordion toggles
+      document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          const item = trigger.closest(".faq-item");
+          if (!item) return;
+          const isOpen = item.classList.toggle("faq-open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      // Copy receiving email helper & mailto draft builder
+      const copyFixedEmailBtn = document.getElementById("copyFixedEmailBtn");
+      const fixedEmailStatus = document.getElementById("fixedEmailStatus");
+
+      function showCopyFeedback(msg) {
+        if (fixedEmailStatus) {
+          fixedEmailStatus.textContent = msg;
+          fixedEmailStatus.classList.remove("hidden");
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          const ok = document.execCommand("copy");
+          showCopyFeedback(ok ? "Copied " + text : text);
+        } catch (err) {
+          showCopyFeedback(text);
+        } finally {
+          document.body.removeChild(temp);
+        }
+      }
+
+      if (copyFixedEmailBtn) {
+        copyFixedEmailBtn.addEventListener("click", function () {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(FIXED_EMAIL).then(
+              function () { showCopyFeedback("Copied " + FIXED_EMAIL); },
+              function () { fallbackCopyText(FIXED_EMAIL); }
+            );
+          } else {
+            fallbackCopyText(FIXED_EMAIL);
+          }
+        });
+      }
+
+      const form = document.getElementById("canvasInquiryForm");
+      const notice = document.getElementById("canvasFormNotice");
+      if (form && notice) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const nameEl = document.getElementById("canvasSenderName");
+          const emailEl = document.getElementById("canvasSenderEmail");
+          const typeEl = document.getElementById("canvasProjectType");
+          const msgEl = document.getElementById("canvasMessage");
+
+          const senderName = nameEl ? nameEl.value.trim() : "";
+          const senderEmail = emailEl ? emailEl.value.trim() : "";
+          const projectType = typeEl ? typeEl.value.trim() : "Inquiry";
+          const message = msgEl ? msgEl.value.trim() : "";
+
+          if (!senderName || !senderEmail || !message) {
+            notice.textContent = "Please enter your name, sender email, and message before preparing the email draft.";
+            notice.classList.remove("hidden");
+            return;
+          }
+
+          const subject = encodeURIComponent("SITE EXPRESS Inquiry: " + projectType + " from " + senderName + " <" + senderEmail + ">");
+          const body = encodeURIComponent(
+            "To: " + FIXED_EMAIL + "\n" +
+            "Sender Name: " + senderName + "\n" +
+            "Sender Email: " + senderEmail + "\n" +
+            "Project Type: " + projectType + "\n\n" +
+            "Message:\n" + message
+          );
+
+          const mailtoUrl = "mailto:" + encodeURIComponent(FIXED_EMAIL) + "?subject=" + subject + "&body=" + body;
+          notice.innerHTML = "";
+          if (!prefersReducedMotion) {
+            notice.classList.remove("success-animate");
+            void notice.offsetWidth;
+            notice.classList.add("success-animate");
+          }
+          const p = document.createElement("p");
+          p.textContent = "Your email draft to " + FIXED_EMAIL + " is ready. This page opens your email application to send—nothing is sent automatically.";
+          const a = document.createElement("a");
+          a.href = mailtoUrl;
+          a.textContent = "Open Email App (" + FIXED_EMAIL + ")";
+          a.className = "mt-2 inline-block font-bold underline text-[#1e293b]";
+          notice.appendChild(p);
+          notice.appendChild(a);
+          notice.classList.remove("hidden");
+
+          try {
+            window.location.href = mailtoUrl;
+          } catch (err) {
+            showCopyFeedback("Use the link below to open your email client.");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
